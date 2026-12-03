@@ -208,8 +208,8 @@ with onglet_cmd:
             with st.container(border=True):
                 st.markdown("<div class='titre-carte'>⚡ Le parcours de la phrase</div><div class='aide'>Temps passé à chaque étape</div>", unsafe_allow_html=True)
                 t = r["temps"]
-                # etapes = [("🎤", "Écoute", t["transcription_ms"]), ("🧠", "Compréhension", t["comprehension_ms"]),
-                #           ("🌍", "Traduction", t["traduction_ms"]), ("🔊", "Voix", t["voix_ms"])]
+                etapes = [("🎤", "Écoute", t["transcription_ms"]), ("🧠", "Compréhension", t["comprehension_ms"]),
+                          ("🌍", "Traduction", t["traduction_ms"]), ("🔊", "Voix", t["voix_ms"])]
                 st.markdown("<div class='etapes'>" + "".join(
                     f"<div class='etape'><div class='ico'>{i}</div><div class='nom'>{n}</div><div class='ms'>{v} ms</div></div>"
                     for i, n, v in etapes) + "</div>", unsafe_allow_html=True)
@@ -218,17 +218,17 @@ with onglet_cmd:
 
     with droite:
         with st.container(border=True):
-            st.markdown("<div class='titre-carte'>🤖 Conversation avec le robot</div><div class='aide'>Les dernières traductions, de la plus récente à la plus ancienne.</div>", unsafe_allow_html=True)
+            st.markdown("<div class='titre-carte'>Conversation avec le robot</div><div class='aide'>Les dernières traductions, de la plus récente à la plus ancienne.</div>", unsafe_allow_html=True)
             conv = st.session_state["conversation"][:6]
             if not conv:
                 st.markdown("<div class='vide'><div class='gros'>👋</div>Dis bonjour au robot !<br>Ta première traduction apparaîtra ici.</div>", unsafe_allow_html=True)
             for i, c in enumerate(conv):
-                canal = "🎤 dit" if c["canal"] == "voix" else "✍️ écrit"
+                canal = "🎤 dit" if c["canal"] == "voix" else "écrit"
                 bulles = (
                     f"<div class='ligne moi'><div class='bulle moi'>{html.escape(c['phrase_brute'])}"
                     f"<div style='font-size:.72rem;opacity:.8;margin-top:3px'>{canal}</div></div><div class='avatar av-moi'>🙋‍♀️</div></div>"
-                    f"<div class='ligne'><div class='avatar av-robot'>🤖</div><div class='bulle robot'>"
-                    f"{tag_langue(c['langue'])}<span class='tag t-llm'>🧠 {c['methode_comprehension']}</span>"
+                    f"<div class='ligne'><div class='avatar av-robot'></div><div class='bulle robot'>"
+                    f"{tag_langue(c['langue'])}<span class='tag t-llm'>{c['methode_comprehension']}</span>"
                     f"<div class='trad' dir='auto'>{html.escape(c['traduction'])}</div>"
                     f"<div class='meta'>« {html.escape(c['phrase_fr'])} » · {c['methode_traduction']} · {c['temps_total_ms']} ms</div></div></div>")
                 st.markdown(bulles, unsafe_allow_html=True)
@@ -264,21 +264,21 @@ with onglet_hist:
             use_container_width=True, hide_index=True,
             column_config={
                 "id": st.column_config.NumberColumn("N°", width="small"),
-                "date": "🕒 Date", "canal": "Canal", "phrase_fr": "🇫🇷 Phrase", "langue": "Langue", "traduction": "Traduction",
-                "temps_ms": st.column_config.ProgressColumn("⏱️ Temps (ms)", min_value=0, max_value=int(max(df["temps_ms"].max(), 1)), format="%d ms"),
-                "corrigée": st.column_config.CheckboxColumn("✏️ Corrigée"),
-                "methode_comprehension": "🧠 Compris par",
+                "date": "Date", "canal": "Canal", "phrase_fr": "🇫🇷 Phrase", "langue": "Langue", "traduction": "Traduction",
+                "temps_ms": st.column_config.ProgressColumn("Temps (ms)", min_value=0, max_value=int(max(df["temps_ms"].max(), 1)), format="%d ms"),
+                "corrigée": st.column_config.CheckboxColumn("Corrigée"),
+                "methode_comprehension": "Compris par",
             })
         st.download_button("⬇️ Télécharger en CSV", vue.to_csv(index=False).encode("utf-8"), "historique_traductions.csv", "text/csv")
 
         with st.container(border=True):
-            st.markdown("<div class='titre-carte'>✏️ Corriger une traduction</div><div class='aide'>Aide le robot à progresser : les corrections servent à repérer ses erreurs.</div>", unsafe_allow_html=True)
+            st.markdown("<div class='titre-carte'>Corriger une traduction</div><div class='aide'>Aide le robot à progresser : les corrections servent à repérer ses erreurs.</div>", unsafe_allow_html=True)
             k1, k2 = st.columns([1, 3])
             choix_id = k1.selectbox("N° de l'échange", vue["id"].tolist())
             ligne = df[df["id"] == choix_id].iloc[0]
             k2.markdown(f"« {html.escape(str(ligne['phrase_fr']))} » → <b dir='auto'>{html.escape(str(ligne['traduction']))}</b>", unsafe_allow_html=True)
             correction = k2.text_input("Bonne traduction", value=ligne["correction"] or "")
-            if k2.button("💾 Enregistrer la correction", type="primary"):
+            if k2.button("Enregistrer la correction", type="primary"):
                 db.corriger(int(choix_id), correction)
                 st.toast("Correction enregistrée, merci !", icon="✏️")
                 st.rerun()
