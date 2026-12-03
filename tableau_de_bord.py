@@ -208,8 +208,8 @@ with onglet_cmd:
             with st.container(border=True):
                 st.markdown("<div class='titre-carte'>⚡ Le parcours de la phrase</div><div class='aide'>Temps passé à chaque étape</div>", unsafe_allow_html=True)
                 t = r["temps"]
-                etapes = [("🎤", "Écoute", t["transcription_ms"]), ("🧠", "Compréhension", t["comprehension_ms"]),
-                          ("🌍", "Traduction", t["traduction_ms"]), ("🔊", "Voix", t["voix_ms"])]
+                # etapes = [("🎤", "Écoute", t["transcription_ms"]), ("🧠", "Compréhension", t["comprehension_ms"]),
+                #           ("🌍", "Traduction", t["traduction_ms"]), ("🔊", "Voix", t["voix_ms"])]
                 st.markdown("<div class='etapes'>" + "".join(
                     f"<div class='etape'><div class='ico'>{i}</div><div class='nom'>{n}</div><div class='ms'>{v} ms</div></div>"
                     for i, n, v in etapes) + "</div>", unsafe_allow_html=True)
