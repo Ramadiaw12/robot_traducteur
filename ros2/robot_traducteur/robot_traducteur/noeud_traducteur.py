@@ -1,3 +1,4 @@
+# Le fichier montre comment lancer le nœud ROS2 « traducteur » pour écouter les phrases en français et publier la traduction. Il réutilise exactement la même chaîne IA que le tableau de bord.
 """Nœud « traducteur » : écoute /texte_entree, appelle la chaîne IA, publie sur /traduction.
 
 Entrée  : /texte_entree  (std_msgs/String)  une phrase en français
@@ -15,7 +16,7 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 
-
+# Le nœud « traducteur » écoute le topic /texte_entree et publie le résultat de traiter() sur /traduction. Il lit le dossier du projet dans la variable d'environnement ROBOT_TRADUCTEUR_DIR (ou dans le paramètre ROS « projet_dir ») : c'est là que se trouvent ia/ et donnees/.
 class Traducteur(Node):
     def __init__(self):
         super().__init__('traducteur')
@@ -36,7 +37,7 @@ class Traducteur(Node):
         self.pub = self.create_publisher(String, '/traduction', 10)
         self.sub = self.create_subscription(String, '/texte_entree', self.on_texte, 10)
         self.get_logger().info(f'Prêt. Projet : {projet}. En attente de phrases sur /texte_entree')
-
+    # Fonction de rappel pour recevoir les phrases en français, les traiter et publier le résultat en JSON sur /traduction
     def on_texte(self, msg):
         texte = msg.data.strip()
         if not texte:
@@ -56,7 +57,7 @@ class Traducteur(Node):
             f"{resultat.get('langue')} : {resultat.get('traduction')} "
             f"({time.perf_counter() - debut:.1f} s)")
 
-
+# 
 def main(args=None):
     rclpy.init(args=args)
     try:
