@@ -140,7 +140,7 @@ with st.sidebar:
         st.markdown(f"{'🟢' if ok else '🟡'} {ico} **{nom}**  \n<span style='opacity:.7;font-size:.82rem'>{role} · {'réel' if ok else 'mode démo'}</span>", unsafe_allow_html=True)
     st.divider()
     st.markdown("**🧪 Avant la démo**")
-    if st.button("🧹 Vider l'historique", use_container_width=True):
+    if st.button("🧹 Vider l'historique", width="stretch"):
         with db.connexion() as c:
             c.execute("DELETE FROM echanges")
         st.session_state["conversation"] = []
@@ -184,7 +184,7 @@ with onglet_cmd:
             resultat = None
             if mode == "🎤 Je parle":
                 son = st.audio_input("Appuie sur le micro et parle")
-                if son is not None and st.button("🚀 Traduire ma voix", type="primary", use_container_width=True):
+                if son is not None and st.button("🚀 Traduire ma voix", type="primary", width="stretch"):
                     chemin = Path(tempfile.gettempdir()) / "entree_micro.wav"
                     chemin.write_bytes(son.getvalue())
                     with st.spinner("🤖 J'écoute, je comprends, je traduis..."):
@@ -195,7 +195,7 @@ with onglet_cmd:
                                                           "Comment on dit merci beaucoup en darija ?",
                                                           "Bonjour, je cherche la salle 12"])
                 texte = phrase or ex
-                if st.button("🚀 Traduire", type="primary", disabled=not texte, use_container_width=True):
+                if st.button("🚀 Traduire", type="primary", disabled=not texte, width="stretch"):
                     with st.spinner("🤖 Je réfléchis..."):
                         resultat = traiter(texte=texte, canal="texte", langue_forcee=langue_forcee)
             if resultat:
@@ -261,7 +261,7 @@ with onglet_hist:
         vue_aff["corrigée"] = vue_aff["correction"].fillna("").str.len() > 0
         st.dataframe(
             vue_aff[["id", "date", "canal", "phrase_fr", "langue", "traduction", "temps_ms", "corrigée", "methode_comprehension"]],
-            use_container_width=True, hide_index=True,
+            width="stretch", hide_index=True,
             column_config={
                 "id": st.column_config.NumberColumn("N°", width="small"),
                 "date": "Date", "canal": "Canal", "phrase_fr": "🇫🇷 Phrase", "langue": "Langue", "traduction": "Traduction",
@@ -306,7 +306,7 @@ with onglet_stats:
                 d.columns = ["langue", "nombre"]
                 st.altair_chart(alt.Chart(d).mark_arc(innerRadius=70, cornerRadius=6).encode(
                     theta="nombre:Q", color=alt.Color("langue:N", scale=couleurs, legend=alt.Legend(orient="bottom", title=None)),
-                    tooltip=["langue", "nombre"]).properties(height=260), use_container_width=True)
+                    tooltip=["langue", "nombre"]).properties(height=260), width="stretch")
         with g2:
             with st.container(border=True):
                 st.markdown("<div class='titre-carte'>🎤 Voix ou ✍️ texte</div>", unsafe_allow_html=True)
@@ -315,7 +315,7 @@ with onglet_stats:
                 st.altair_chart(alt.Chart(d).mark_bar(cornerRadiusEnd=8, height=34).encode(
                     y=alt.Y("canal:N", title=None, sort="-x"), x=alt.X("nombre:Q", title=None),
                     color=alt.Color("canal:N", scale=alt.Scale(range=[NAVY, ROSE, OR]), legend=None),
-                    tooltip=["canal", "nombre"]).properties(height=260), use_container_width=True)
+                    tooltip=["canal", "nombre"]).properties(height=260), width="stretch")
         g3, g4 = st.columns(2, gap="large")
         with g3:
             with st.container(border=True):
@@ -324,7 +324,7 @@ with onglet_stats:
                 d.columns = ["heure", "nombre"]
                 st.altair_chart(alt.Chart(d).mark_bar(cornerRadiusTopLeft=6, cornerRadiusTopRight=6, color=VERT).encode(
                     x=alt.X("heure:O", title="Heure"), y=alt.Y("nombre:Q", title=None), tooltip=["heure", "nombre"]
-                ).properties(height=240), use_container_width=True)
+                ).properties(height=240), width="stretch")
         with g4:
             with st.container(border=True):
                 st.markdown("<div class='titre-carte'>⏱️ Temps de réponse</div>", unsafe_allow_html=True)
@@ -332,9 +332,9 @@ with onglet_stats:
                 st.altair_chart(alt.Chart(d).mark_line(point=True, interpolate="monotone").encode(
                     x=alt.X("id:O", title="Traduction n°"), y=alt.Y("temps_ms:Q", title="ms"),
                     color=alt.Color("langue:N", scale=couleurs, legend=alt.Legend(orient="bottom", title=None)),
-                    tooltip=["id", "langue", "temps_ms"]).properties(height=240), use_container_width=True)
+                    tooltip=["id", "langue", "temps_ms"]).properties(height=240), width="stretch")
         corr = df[df["correction"].fillna("").str.len() > 0]
         if not corr.empty:
             with st.container(border=True):
                 st.markdown("<div class='titre-carte'>🧐 Phrases corrigées</div><div class='aide'>Là où le robot se trompe le plus</div>", unsafe_allow_html=True)
-                st.dataframe(corr[["phrase_fr", "langue", "traduction", "correction"]], use_container_width=True, hide_index=True)
+                st.dataframe(corr[["phrase_fr", "langue", "traduction", "correction"]], width="stretch", hide_index=True)
