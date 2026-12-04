@@ -1,19 +1,28 @@
-from setuptools import setup
+import os
 from glob import glob
+from setuptools import find_packages, setup
 
-# Pour le package ROS 2 "robot_traducteur"
+package_name = 'robot_traducteur'
+
 setup(
-    name="robot_traducteur",
-    version="0.1.0",
-    packages=["robot_traducteur"],
+    name=package_name,
+    version='0.1.0',
+    packages=find_packages(exclude=['test']),
     data_files=[
-        ("share/ament_index/resource_index/packages", ["resource/robot_traducteur"]),
-        ("share/robot_traducteur", ["package.xml"]),
-        ("share/robot_traducteur/launch", glob("launch/*.py")),
+        ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
     ],
-    install_requires=["setuptools"],
-    entry_points={"console_scripts": [
-        "traducteur = robot_traducteur.traducteur_node:main",
-        "voix = robot_traducteur.voix_node:main",
-    ]},
+    install_requires=['setuptools'],
+    zip_safe=True,
+    maintainer='Ramatoulaye Diawane',
+    maintainer_email='rdiawane2001@gmail.com',
+    description='Nœuds ROS 2 du robot traducteur multilingue',
+    license='TODO',
+    entry_points={
+        'console_scripts': [
+            'traducteur = robot_traducteur.noeud_traducteur:main',
+            'voix = robot_traducteur.noeud_voix:main',
+        ],
+    },
 )
