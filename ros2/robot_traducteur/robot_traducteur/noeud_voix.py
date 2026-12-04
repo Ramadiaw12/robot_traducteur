@@ -1,3 +1,4 @@
+# Ce fichier permet de lancer le nœud ROS2 « voix » pour écouter les traductions et jouer le fichier audio de la réponse.
 """Nœud « voix » : écoute /traduction et joue le fichier audio de la réponse.
 
 À lancer là où se trouve le haut-parleur. Il lit le chemin du fichier dans le champ
@@ -19,7 +20,7 @@ LECTEURS = [
     ['ffplay', '-nodisp', '-autoexit', '-loglevel', 'quiet'],
 ]
 
-
+# ALors là je ne sais pas si c'est un bug ou si c'est voulu, mais le nœud « voix » est lancé par défaut sur la machine du robot, et il écoute le topic /traduction. Le problème, c'est que le fichier audio de sortie est généré sur la machine de l'utilisateur (là où tourne le nœud « traducteur »), et donc il n'est pas accessible depuis la machine du robot. Il faudrait soit transférer le fichier audio, soit lancer le nœud « voix » sur la machine de l'utilisateur.
 class Voix(Node):
     def __init__(self):
         super().__init__('voix')
@@ -55,7 +56,7 @@ class Voix(Node):
             return
         subprocess.run(self.lecteur + [audio], check=False)
 
-
+# une fonction main pour lancer le nœud ROS2 « voix »
 def main(args=None):
     rclpy.init(args=args)
     noeud = Voix()

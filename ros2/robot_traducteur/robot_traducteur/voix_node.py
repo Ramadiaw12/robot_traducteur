@@ -1,3 +1,4 @@
+# Le fichier vas montrer comment lancer le nœud ROS2 « traducteur » pour écouter les phrases en français et publier la traduction. Il réutilise exactement la même chaîne IA que le tableau de bord.
 """Nœud ROS 2 « voix » (tourne là où se trouve le haut-parleur).
 Écoute /traduction et joue le fichier audio de la traduction."""
 import json
@@ -8,7 +9,7 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 
-
+# Le nœud « voix » écoute le topic /traduction et joue le fichier audio de la traduction. Il lit le chemin du fichier dans le champ « audio_sortie » du JSON : le fichier doit donc être accessible sur cette machine.
 class Voix(Node):
     def __init__(self):
         super().__init__("voix")

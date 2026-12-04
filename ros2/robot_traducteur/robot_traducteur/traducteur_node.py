@@ -1,3 +1,4 @@
+# Ce fichier permet de lancer le nœud ROS2 « traducteur » pour écouter les phrases en français et publier la traduction. Et il réutilise exactement la même chaîne IA que le tableau de bord.
 """Nœud ROS 2 « traducteur » (tourne sur le PC).
 Écoute /texte_entree (phrase en français) et publie /traduction (résultat en JSON).
 Il réutilise exactement la même chaîne IA que le tableau de bord."""
@@ -21,7 +22,7 @@ class Traducteur(Node):
         self.pub = self.create_publisher(String, "/traduction", 10)
         self.create_subscription(String, "/texte_entree", self.recevoir, 10)
         self.get_logger().info("Prêt. J'écoute /texte_entree")
-
+    # une fonction pour recevoir les phrases en français, les traiter et publier le résultat en JSON sur /traduction
     def recevoir(self, msg):
         self.get_logger().info(f"Reçu : {msg.data}")
         r = traiter(texte=msg.data, canal="ros2")
