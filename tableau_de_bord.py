@@ -1,3 +1,4 @@
+# on a un file pour l'interface graphique (tableau de bord) et un autre pour le nœud ROS2 « traducteur » (qui écoute /texte_entree et publie sur /traduction). Les deux utilisent exactement la même chaîne IA.
 """Tableau de bord du Robot traducteur.
 Lancer avec :  streamlit run tableau_de_bord.py
 """

@@ -57,7 +57,7 @@ class Traducteur(Node):
             f"{resultat.get('langue')} : {resultat.get('traduction')} "
             f"({time.perf_counter() - debut:.1f} s)")
 
-# 
+# la fonction main vas montrer comment lancer le nœud ROS2 « traducteur » pour écouter les phrases en français et publier la traduction. Il réutilise exactement la même chaîne IA que le tableau de bord.
 def main(args=None):
     rclpy.init(args=args)
     try:

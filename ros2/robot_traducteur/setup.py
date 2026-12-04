@@ -1,3 +1,4 @@
+# FIchier pour montrer comment lancer le nœud ROS2 « traducteur » pour écouter les phrases en français et publier la traduction. Il réutilise exactement la même chaîne IA que le tableau de bord.
 import os
 from glob import glob
 from setuptools import find_packages, setup

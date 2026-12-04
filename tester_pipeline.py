@@ -1,3 +1,4 @@
+# le file vas nous montrer comment lancer le nœud ROS2 « traducteur » pour écouter les phrases en français et publier la traduction. Il réutilise exactement la même chaîne IA que le tableau de bord.
 """Test rapide de la chaîne IA, sans tableau de bord ni robot.
 Utilisation :
     python tester_pipeline.py                         -> teste 3 phrases écrites
@@ -20,7 +21,7 @@ def afficher(r):
     print(f"  -> traduction : {r['traduction']}")
     print(f"  -> temps : {r['temps_total_ms']} ms {r['temps']}  | audio : {r['audio_sortie']}")
 
-
+# condition, si on a un fichier audio, on le traite avec la fonction traiter() et on affiche le résultat. Si on a un fichier CSV, on lit chaque ligne et on traduit la phrase en anglais et en darija. Sinon, on teste 3 phrases écrites.
 if a.audio:
     afficher(traiter(audio=a.audio, canal="voix"))
 elif a.fichier:
